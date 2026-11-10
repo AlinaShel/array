@@ -1,4 +1,4 @@
-"""Works with arrays"""
+"""Work with arrays."""
 import numpy as np
 
 
@@ -28,7 +28,7 @@ def check_for_mistakes(type_of_input, promt):
 
         if type_of_input == 2:
             user_input = input(promt)
-            if (user_input not in ('a', 'b', 'c', 'd', 'e', '0')):
+            if user_input not in ('a', 'b', 'c', 'd', 'e', '0'):
                 print('Введите один из представленных символов.')
             else:
                 return user_input
@@ -45,7 +45,7 @@ def check_for_mistakes(type_of_input, promt):
 
 
 def input_array_size():
-    """User inputs size of array"""
+    """Input size of array."""
     width = get_positive_int('Введите ширину массива.')
     height = get_positive_int('Введите высоту массива.')
     return width, height
@@ -102,8 +102,8 @@ def calculate_summ(array):
     """Calculate sum of elements of every column and row."""
     sum_of_columns = array.sum(asix=0)
     sum_of_rows = array.sum(asix=1)
-    print('Сумма каждого столбца:', *sum_of_columns,
-          'Сумма каждой строки:', *sum_of_rows, sep='\n')
+    print('Сумма каждого столбца:', *sum_of_columns)
+    print('Сумма каждой строки:', *sum_of_rows)
 
 
 def find_rows(array):
@@ -113,12 +113,12 @@ def find_rows(array):
     print('Номера строк:', *row_index)
 
 
-def find_row(array):
-    """Find row with max average of its elements."""
-    row_averages = array.mean(asix=1)
-    index_of_max = np.argmax(row_averages)
-    print(f'Номер строки с максимальным средниеарифметическим '
-          f'ее элементов{index_of_max}')
+def find_max_element(array):
+    """Find row and column with max element."""
+    max_value = array.max
+    row, column = np.where(array == max_value)
+    print(f'Номера строки и столбца с максимальным элементом '
+          f'равны {row} и {column}')
 
 
 def show_menu(array):
@@ -142,7 +142,7 @@ def show_menu(array):
     elif user_input == 'd':
         find_rows(array)
     elif user_input == 'e':
-        find_row(array)
+        find_max_element(array)
     elif user_input == '0':
         return -1
 
@@ -167,10 +167,14 @@ def main():
         if user_input == '1':
             column, row = input_array_size()
         if user_input == '2':
+            if column is None:
+                print('Нельзя создать массив, сначала задайте его размер.')
             array = choose_creating_array(column, row)
             if array is None:
                 continue
         if user_input == '3':
+            if column is None:
+                print('Нельзя посмотреть массив, сначала задайте его размер.')
             view_array(array)
         if user_input == '4':
             show_menu(array)
@@ -179,3 +183,6 @@ def main():
         if user_input == '0':
             exit_programm()
             break
+
+
+main()
