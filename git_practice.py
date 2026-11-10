@@ -2,17 +2,17 @@
 import numpy as np
 
 
-def get_non_negative_int(promt):
-    """Get non negative value."""
+def get_positive_int(promt):
+    """Get positive value."""
     while True:
         try:
             value = int(input(promt))
-            if value < 0:
+            if value < 2:
                 raise ValueError
             return value
         except ValueError:
             print('Размеры для массива долнжы быть заданы '
-                  'неотрицательными числами.')
+                  'положительными числами. Массив должен быт двумерным')
 
 
 def check_for_mistakes(type_of_input, promt):
@@ -28,28 +28,26 @@ def check_for_mistakes(type_of_input, promt):
 
         if type_of_input == 2:
             user_input = input(promt)
-            if (user_input != 'a' and user_input != 'b' and
-               user_input != 'c' and user_input != 'd' and
-               user_input != 'e' and user_input != '0'):
+            if (user_input not in ('a', 'b', 'c', 'd', 'e', '0')):
                 print('Введите один из представленных символов.')
             else:
                 return user_input
 
         if type_of_input == 3:
             user_input = input(promt)
-            if (user_input >= 0 and user_input <= 4):
-                print('Введите одно из представленных чисел.')
-            else:
+            try:
+                user_input = int(user_input)
+                if 0 <= user_input >= 4:
+                    raise ValueError
                 return user_input
-
-
-
+            except ValueError:
+                print('Введите одно из представленных чисел.')
 
 
 def input_array_size():
     """User inputs size of array"""
-    width = get_non_negative_int('Введите ширину массива.')
-    height = get_non_negative_int('Введите высоту массива.')
+    width = get_positive_int('Введите ширину массива.')
+    height = get_positive_int('Введите высоту массива.')
     return width, height
 
 
@@ -63,6 +61,21 @@ def create_array(width, height, is_random=False):
     else:
         array = np.random.randint(0, 100 + 1, size=(height, width))
     return array
+
+
+def choose_creating_array(width, height):
+    """Choose which array to create."""
+    print('1. Создать массив вручную',
+          '2. Создать массив атоматически',
+          '0. Выход', sep='\n')
+    user_input = check_for_mistakes(4, 'Введите номер программы '
+                                       'для ее выполнения:')
+    if user_input == 1:
+        return create_array(width, height)
+    if user_input == 2:
+        return create_array(width, height, True)
+    if user_input == 0:
+        return None
 
 
 def view_array(array):
@@ -108,15 +121,6 @@ def find_row(array):
           f'ее элементов{index_of_max}')
 
 
-def show_main_menu():
-    """Show main menu."""
-    print('1. Ввод размера массива',
-          '2. Создание массива',
-          '3. Просмотр созданного массива',
-          '4. Выполнение функций',
-          '0. Выход', sep='\n')
-
-
 def show_menu(array):
     """Show menu of functions for array."""
     print('a. Заменить все элементы, которые меньше 10, числом 42',
@@ -131,16 +135,16 @@ def show_menu(array):
                                     'для ее выполнения: ')
     if user_input == 'a':
         replace_elements(array)
-    if user_input == 'b':
+    elif user_input == 'b':
         replace_all_elements(array)
-    if user_input == 'c':
+    elif user_input == 'c':
         calculate_summ(array)
-    if user_input == 'd':
+    elif user_input == 'd':
         find_rows(array)
-    if user_input == 'e':
+    elif user_input == 'e':
         find_row(array)
-    if user_input == '0':
-        main()
+    elif user_input == '0':
+        return -1
 
 
 def exit_programm():
@@ -150,7 +154,11 @@ def exit_programm():
 
 def main():
     """Main."""
-    show_main_menu()
+    print('1. Ввод размера массива',
+          '2. Создание массива',
+          '3. Просмотр созданного массива',
+          '4. Выполнение функций',
+          '0. Выход', sep='\n')
     user_input = check_for_mistakes(3, 'Введите номер программы '
                                        'для ее выполнения:')
     column, row = None, None
@@ -160,10 +168,14 @@ def main():
             column, row = input_array_size()
         if user_input == '2':
             array = choose_creating_array(column, row)
+            if array is None:
+                continue
         if user_input == '3':
             view_array(array)
         if user_input == '4':
             show_menu(array)
+            if show_menu(array) == -1:
+                continue
         if user_input == '0':
             exit_programm()
             break
