@@ -102,3 +102,23 @@ def show_menu(array):
 def exit_programm():
     """Exit from programm."""
     print('Выход из программы. До свидания!')
+
+
+def main():
+    """Main."""
+    show_main_menu()
+    user_input = input()
+    column, row = None, None
+    array = None
+    while True:
+        if user_input == '1':
+            column, row = input_array_size()
+        if user_input == '2':
+            array = choose_creating_array(column, row)
+        if user_input == '3':
+            view_array(array)
+        if user_input == '4':
+            show_menu(array)
+        if user_input == '0':
+            exit_programm()
+            break
