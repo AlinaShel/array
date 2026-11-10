@@ -39,3 +39,11 @@ def replace_all_elements(array):
     """Replace every element for their squared version."""
     array = array ** 2
     return array
+
+
+def calculate_summ(array):
+    """Calculate sum of elements of every column and row."""
+    sum_of_columns = array.sum(asix=0)
+    sum_of_rows = array.sum(asix=1)
+    print('Сумма каждого столбца:', *sum_of_columns,
+          'Сумма каждой строки:', *sum_of_rows, sep='\n')
