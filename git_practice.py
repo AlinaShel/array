@@ -2,19 +2,63 @@
 import numpy as np
 
 
+def get_non_negative_int(promt):
+    """Get non negative value."""
+    while True:
+        try:
+            value = int(input(promt))
+            if value < 0:
+                raise ValueError
+            return value
+        except ValueError:
+            print('Размеры для массива долнжы быть заданы '
+                  'неотрицательными числами.')
+
+
+def check_for_mistakes(type_of_input, promt):
+    """Check for mistaks."""
+    while True:
+        if type_of_input == 1:
+            user_input = input(promt)
+            try:
+                new_list = list(map(int, user_input.split()))
+                return new_list
+            except ValueError:
+                print('Введите целые числа через пробел.')
+
+        if type_of_input == 2:
+            user_input = input(promt)
+            if (user_input != 'a' and user_input != 'b' and
+               user_input != 'c' and user_input != 'd' and
+               user_input != 'e' and user_input != '0'):
+                print('Введите один из представленных символов.')
+            else:
+                return user_input
+
+        if type_of_input == 3:
+            user_input = input(promt)
+            if (user_input >= 0 and user_input <= 4):
+                print('Введите одно из представленных чисел.')
+            else:
+                return user_input
+
+
+
+
+
 def input_array_size():
     """User inputs size of array"""
-    width = int(input())
-    height = int(input())
+    width = get_non_negative_int('Введите ширину массива.')
+    height = get_non_negative_int('Введите высоту массива.')
     return width, height
 
 
 def create_array(width, height, is_random=False):
     """Create an array."""
     if not is_random:
-        numbers_input = input(f'Введите целые числа через пробел в '
-                              f'количестве {width * height}:\n')
-        numbers = list(map(int, numbers_input.split()))
+        numbers_input = (f'Введите целые числа через пробел в '
+                         f'количестве {width * height}:\n')
+        numbers = check_for_mistakes(1, numbers_input)
         array = np.array(numbers).reshape(height, width)
     else:
         array = np.random.randint(0, 100 + 1, size=(height, width))
@@ -70,8 +114,7 @@ def show_main_menu():
           '2. Создание массива',
           '3. Просмотр созданного массива',
           '4. Выполнение функций',
-          '0. Выход',
-          'Введите номер программы для ее выполнения:', sep='\n', end=' ')
+          '0. Выход', sep='\n')
 
 
 def show_menu(array):
@@ -82,9 +125,10 @@ def show_menu(array):
           'd. Вывести номера строк, в которых есть хотя бы один элемент,'
           'равный 10',
           'e. Найти номер строки и столбца максимального элемента',
-          '0. Выход',
-          'Введите букву функции для ее выполнения: ', sep='\n')
-    user_input = input()
+          '0. Выход', sep='\n')
+    user_input = check_for_mistakes(2,
+                                    'Введите букву функции '
+                                    'для ее выполнения: ')
     if user_input == 'a':
         replace_elements(array)
     if user_input == 'b':
@@ -107,7 +151,8 @@ def exit_programm():
 def main():
     """Main."""
     show_main_menu()
-    user_input = input()
+    user_input = check_for_mistakes(3, 'Введите номер программы '
+                                       'для ее выполнения:')
     column, row = None, None
     array = None
     while True:
