@@ -62,3 +62,8 @@ def find_row(array):
     index_of_max = np.argmax(row_averages)
     print(f'Номер строки с максимальным средниеарифметическим '
           f'ее элементов{index_of_max}')
+
+
+def exit_programm():
+    """Exit from programm."""
+    print('Выход из программы. До свидания!')
