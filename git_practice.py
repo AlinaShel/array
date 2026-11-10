@@ -64,6 +64,31 @@ def find_row(array):
           f'ее элементов{index_of_max}')
 
 
+def show_menu(array):
+    """Show menu of functions for array."""
+    print('a. Заменить все элементы, которые меньше 10, числом 42',
+          'b. Заменить все элеметы их квадратами',
+          'c. Вычислить сумму элементов кадого столбца и строки',
+          'd. Вывести номера строк, в которых есть хотя бы один элемент,'
+          'равный 10',
+          'e. Найти номер строки и столбца максимального элемента',
+          '0. Выход',
+          'Введите букву функции для ее выполнения: ', sep='\n')
+    user_input = input()
+    if user_input == 'a':
+        replace_elements(array)
+    if user_input == 'b':
+        replace_all_elements(array)
+    if user_input == 'c':
+        calculate_summ(array)
+    if user_input == 'd':
+        find_rows(array)
+    if user_input == 'e':
+        find_row(array)
+    if user_input == '0':
+        main()
+
+
 def exit_programm():
     """Exit from programm."""
     print('Выход из программы. До свидания!')
