@@ -27,3 +27,9 @@ def view_array(array):
     print('- ' * width)
     print(array)
     print('- ' * width)
+
+
+def replace_elements(array):
+    """Replace every element lower than 10 for 42."""
+    array[array < 10] = 42
+    return array
