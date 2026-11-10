@@ -33,3 +33,9 @@ def replace_elements(array):
     """Replace every element lower than 10 for 42."""
     array[array < 10] = 42
     return array
+
+
+def replace_all_elements(array):
+    """Replace every element for their squared version."""
+    array = array ** 2
+    return array
