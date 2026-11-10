@@ -54,3 +54,11 @@ def find_rows(array):
     mask = np.any(array == 10, asix=1)
     row_index = np.where(mask)[0] + 1
     print('Номера строк:', *row_index)
+
+
+def find_row(array):
+    """Find row with max average of its elements."""
+    row_averages = array.mean(asix=1)
+    index_of_max = np.argmax(row_averages)
+    print(f'Номер строки с максимальным средниеарифметическим '
+          f'ее элементов{index_of_max}')
