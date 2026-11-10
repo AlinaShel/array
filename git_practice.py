@@ -47,3 +47,10 @@ def calculate_summ(array):
     sum_of_rows = array.sum(asix=1)
     print('Сумма каждого столбца:', *sum_of_columns,
           'Сумма каждой строки:', *sum_of_rows, sep='\n')
+
+
+def find_rows(array):
+    """Find rows there is at least one element equals 10."""
+    mask = np.any(array == 10, asix=1)
+    row_index = np.where(mask)[0] + 1
+    print('Номера строк:', *row_index)
