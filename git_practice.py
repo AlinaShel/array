@@ -19,3 +19,11 @@ def create_array(width, height, is_random=False):
     else:
         array = np.random.randint(0, 100 + 1, size=(height, width))
     return array
+
+
+def view_array(array):
+    """View an array."""
+    width = array.shape[1] // 2
+    print('- ' * width)
+    print(array)
+    print('- ' * width)
