@@ -180,12 +180,12 @@ def main():
             if array is None:
                 continue
         if user_input == '3':
-            if column is None:
+            if array is None:
                 print('Нельзя посмотреть массив, сначала задайте его размер.')
                 continue
             view_array(array)
         if user_input == '4':
-            if column is None:
+            if array is None:
                 print('Нельзя посмотреть массив, сначала задайте его размер.')
             result = show_menu(array)
             if result == -1:
