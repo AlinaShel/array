@@ -35,29 +35,35 @@ def check_for_mistakes(type_of_input, promt):
 
         if type_of_input == 3:
             user_input = input(promt)
-            try:
-                user_input = int(user_input)
-                if 0 <= user_input >= 4:
-                    raise ValueError
+            if user_input in ('0', '1', '2', '3', '4'):
                 return user_input
-            except ValueError:
+            else:
                 print('Введите одно из представленных чисел.')
 
 
 def input_array_size():
     """Input size of array."""
-    width = get_positive_int('Введите ширину массива.')
-    height = get_positive_int('Введите высоту массива.')
+    width = get_positive_int('Введите ширину массива. ')
+    height = get_positive_int('Введите высоту массива. ')
     return width, height
 
 
 def create_array(width, height, is_random=False):
     """Create an array."""
     if not is_random:
+        required_count = width * height
         numbers_input = (f'Введите целые числа через пробел в '
-                         f'количестве {width * height}:\n')
-        numbers = check_for_mistakes(1, numbers_input)
-        array = np.array(numbers).reshape(height, width)
+                         f'количестве {required_count}:\n')
+
+        while True:
+            numbers = check_for_mistakes(1, numbers_input)
+
+            if len(numbers) == required_count:
+                array = np.array(numbers).reshape(height, width)
+                break
+            else:
+                print(f'Ошибка! Вы ввели {len(numbers)} чисел, '
+                      f'а нужно ровно {required_count}. Попробуйте снова.\n')
     else:
         array = np.random.randint(0, 100 + 1, size=(height, width))
     return array
@@ -68,13 +74,13 @@ def choose_creating_array(width, height):
     print('1. Создать массив вручную',
           '2. Создать массив атоматически',
           '0. Выход', sep='\n')
-    user_input = check_for_mistakes(4, 'Введите номер программы '
+    user_input = check_for_mistakes(3, 'Введите номер программы '
                                        'для ее выполнения:')
-    if user_input == 1:
+    if user_input == '1':
         return create_array(width, height)
-    if user_input == 2:
+    if user_input == '2':
         return create_array(width, height, True)
-    if user_input == 0:
+    if user_input == '0':
         return None
 
 
@@ -89,33 +95,34 @@ def view_array(array):
 def replace_elements(array):
     """Replace every element lower than 10 for 42."""
     array[array < 10] = 42
-    return array
+    view_array(array)
 
 
 def replace_all_elements(array):
     """Replace every element for their squared version."""
     array = array ** 2
+    view_array(array)
     return array
 
 
 def calculate_summ(array):
     """Calculate sum of elements of every column and row."""
-    sum_of_columns = array.sum(asix=0)
-    sum_of_rows = array.sum(asix=1)
+    sum_of_columns = array.sum(axis=0)
+    sum_of_rows = array.sum(axis=1)
     print('Сумма каждого столбца:', *sum_of_columns)
     print('Сумма каждой строки:', *sum_of_rows)
 
 
 def find_rows(array):
     """Find rows there is at least one element equals 10."""
-    mask = np.any(array == 10, asix=1)
-    row_index = np.where(mask)[0] + 1
+    mask = np.any(array == 10, axis=1)
+    row_index = np.where(mask)[0]
     print('Номера строк:', *row_index)
 
 
 def find_max_element(array):
     """Find row and column with max element."""
-    max_value = array.max
+    max_value = array.max()
     row, column = np.where(array == max_value)
     print(f'Номера строки и столбца с максимальным элементом '
           f'равны {row} и {column}')
@@ -154,16 +161,16 @@ def exit_programm():
 
 def main():
     """Main."""
-    print('1. Ввод размера массива',
-          '2. Создание массива',
-          '3. Просмотр созданного массива',
-          '4. Выполнение функций',
-          '0. Выход', sep='\n')
-    user_input = check_for_mistakes(3, 'Введите номер программы '
-                                       'для ее выполнения:')
     column, row = None, None
     array = None
     while True:
+        print('1. Ввод размера массива',
+              '2. Создание массива',
+              '3. Просмотр созданного массива',
+              '4. Выполнение функций',
+              '0. Выход', sep='\n')
+        user_input = check_for_mistakes(3, 'Введите номер программы '
+                                           'для ее выполнения: ')
         if user_input == '1':
             column, row = input_array_size()
         if user_input == '2':
@@ -175,10 +182,13 @@ def main():
         if user_input == '3':
             if column is None:
                 print('Нельзя посмотреть массив, сначала задайте его размер.')
+                continue
             view_array(array)
         if user_input == '4':
-            show_menu(array)
-            if show_menu(array) == -1:
+            if column is None:
+                print('Нельзя посмотреть массив, сначала задайте его размер.')
+            result = show_menu(array)
+            if result == -1:
                 continue
         if user_input == '0':
             exit_programm()
