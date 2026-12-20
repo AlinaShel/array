@@ -119,7 +119,8 @@ def find_rows(array):
 def find_max_element(array):
     """Find row and column with max element."""
     max_value = array.max()
-    row, column = np.where(array == max_value)
+    positions = np.argwhere(array == max_value)
+    row, column = positions[0]
     print(f'Номера строки и столбца с максимальным элементом '
           f'равны {row} и {column}')
 
