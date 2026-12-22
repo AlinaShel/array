@@ -29,7 +29,7 @@ def get_function_choice(prompt):
     """Input a function choice."""
     while True:
         user_input = input(prompt)
-        if user_input in ('a', 'b', 'c', 'd', 'e', '0'):
+        if user_input in ('a', 'b', 'c', 'd', 'e', 'f', 'g', '0'):
             return user_input
         else:
             print('Введите один из представленных символов.')
@@ -132,6 +132,17 @@ def find_max_element_position(array):
         print(f'Номер строки: {row}, номер столбца: {column}')
 
 
+def transpose_array(array):
+    """Display the transposed array."""
+    display_array(array.T)
+
+
+def calculate_mean(array):
+    """Calculate the mean of all array elements."""
+    mean_value = array.mean()
+    print(f'Среднее арифметическое элементов массива: {mean_value}')
+
+
 def show_menu(array):
     """Show menu of functions for array."""
     while True:
@@ -140,7 +151,9 @@ def show_menu(array):
               'c. Вычислить сумму элементов каждого столбца и строки',
               'd. Вывести номера строк, в которых есть хотя бы один элемент,'
               ' равный 10',
-              'e. Найти номер строки и столбца максимального элемента',
+              'e. Найти все позиции максимального элемента',
+              'f. Вывести транспонированный массив',
+              'g. Вычислить среднее арифметическое элементов массива',
               '0. Назад', sep='\n')
         user_input = get_function_choice('Введите букву функции '
                                          'для ее выполнения: ')
@@ -154,6 +167,10 @@ def show_menu(array):
             find_rows_with_ten(array)
         elif user_input == 'e':
             find_max_element_position(array)
+        elif user_input == 'f':
+            transpose_array(array)
+        elif user_input == 'g':
+            calculate_mean(array)
         elif user_input == '0':
             break
 
