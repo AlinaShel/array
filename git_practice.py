@@ -35,11 +35,11 @@ def get_function_choice(prompt):
             print('Введите один из представленных символов.')
 
 
-def get_menu_choice(prompt):
-    """Input a menu choice."""
+def get_menu_choice(prompt, allowed=('0', '1', '2', '3', '4')):
+    """Input a menu choice from the allowed values."""
     while True:
         user_input = input(prompt)
-        if user_input in ('0', '1', '2', '3', '4'):
+        if user_input in allowed:
             return user_input
         else:
             print('Введите одно из представленных чисел.')
@@ -76,9 +76,10 @@ def choose_array_creation(width, height):
     """Choose a method of array creation."""
     print('1. Создать массив вручную',
           '2. Создать массив автоматически',
-          '0. Выход', sep='\n')
+          '0. Назад', sep='\n')
     user_input = get_menu_choice('Введите номер программы '
-                                 'для ее выполнения: ')
+                                 'для ее выполнения: ',
+                                 ('0', '1', '2'))
     if user_input == '1':
         return create_array(width, height)
     elif user_input == '2':
@@ -100,7 +101,7 @@ def replace_elements_below_ten(array):
 
 def square_elements(array):
     """Square all elements of the array."""
-    array = array ** 2
+    array[:] = array ** 2
     display_array(array)
 
 
@@ -116,16 +117,19 @@ def find_rows_with_ten(array):
     """Find rows containing at least one element equal to 10."""
     mask = np.any(array == 10, axis=1)
     row_indices = np.where(mask)[0]
-    print('Номера строк: ', *row_indices)
+    if row_indices.size == 0:
+        print('В массиве нет строк, содержащих число 10.')
+    else:
+        print('Номера строк: ', *row_indices)
 
 
 def find_max_element_position(array):
-    """Find the position of the maximum element."""
+    """Find all positions of the maximum element."""
     max_value = array.max()
     positions = np.argwhere(array == max_value)
-    row, column = positions[0]
-    print(f'Номера строки и столбца с максимальным элементом '
-          f'равны {row} и {column}')
+    print(f'Максимальный элемент: {max_value}')
+    for row, column in positions:
+        print(f'Номер строки: {row}, номер столбца: {column}')
 
 
 def show_menu(array):
@@ -137,7 +141,7 @@ def show_menu(array):
               'd. Вывести номера строк, в которых есть хотя бы один элемент,'
               ' равный 10',
               'e. Найти номер строки и столбца максимального элемента',
-              '0. Выход', sep='\n')
+              '0. Назад', sep='\n')
         user_input = get_function_choice('Введите букву функции '
                                          'для ее выполнения: ')
         if user_input == 'a':
@@ -176,21 +180,20 @@ def main():
         elif user_input == '2':
             if width is None:
                 print('Нельзя создать массив, сначала задайте его размер.')
-            array = choose_array_creation(width, height)
-            if array is None:
                 continue
+            new_array = choose_array_creation(width, height)
+            if new_array is not None:
+                array = new_array
         elif user_input == '3':
             if array is None:
-                print('Нельзя посмотреть массив, сначала задайте его размер.')
+                print('Нельзя посмотреть массив, сначала создайте его.')
                 continue
             display_array(array)
         elif user_input == '4':
             if array is None:
-                print('Нельзя работать с массивом, сначала задайте его '
-                      'размер.')
+                print('Нельзя работать с массивом, сначала создайте его.')
                 continue
             show_menu(array)
-
         elif user_input == '0':
             exit_program()
             break
